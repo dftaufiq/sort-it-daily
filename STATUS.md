@@ -1,6 +1,6 @@
 # Sort It! — STATUS
 
-Last updated: Fri 2026-11-27 (Day 1, local preparation)
+Last updated: Fri 2026-11-27 (Day 1 — OAuth spike done; first upload blocked on Reddit developer-account setup, see below)
 
 ## Done ✅
 
@@ -49,34 +49,55 @@ Last updated: Fri 2026-11-27 (Day 1, local preparation)
   shuffle never equals the solution). Today's set (2026-11-27) =
   planets-by-size.
 
+## Day-1 spike results (2026-11-27) 🧪
+
+- ✅ **`devvit login` completed** via manual loopback-code handoff;
+  `devvit whoami` → **Logged in as u/dftaufiq**; token saved at
+  `~/.devvit/token`.
+- ✅ **`npm run deploy` steps 1–2 pass**: typecheck + lint OK, and
+  `devvit upload`'s internal `vite build` completed.
+- ⛔ **First upload BLOCKED before app creation**: the CLI stopped with
+  *"Please finish setting up your developer account before proceeding:
+  https://developers.reddit.com/create-account?cli=true"* and exited at
+  the interactive prompt. So as of this run: **no app listing exists yet**
+  (`developers.reddit.com/apps/sort-it` not created) and **r/sort-it_dev
+  was NOT auto-created** (it only happens during a successful first
+  upload). This is an account-setup gate, not an anti-spam rejection —
+  the brand-new account simply hasn't finished creating its Reddit
+  developer account.
+- ⏭️ Playtest not attempted (nothing uploaded yet).
+
 ## Next steps — need Dias (Reddit account owner) 🔑
 
-Dias created his Reddit account on 2026-11-27 (username **dftaufiq**).
-Remaining account steps, in order:
+Dias created his Reddit account on 2026-11-27 (username **dftaufiq**) and
+is registered for the hackathon on Devpost. Remaining account steps, in
+order:
 
-1. **Join the hackathon on Devpost** (account diazuye): open the
-   Reddit Game of the Day hackathon page and click Join Hackathon.
-2. **One OAuth spike** (in a terminal where a browser can open):
+1. **Finish the Reddit developer account setup** (browser, logged in as
+   u/dftaufiq): open https://developers.reddit.com/create-account and
+   complete the form / accept the Developer Terms. This is the one
+   blocker for the first upload.
+2. **Re-run the first upload** (jon can do this once step 1 is done):
    ```bash
-   npm install -g devvit   # only if the VM was replaced
-   devvit login            # browser OAuth as u/dftaufiq; also accept the
-                           # Developer Terms on developers.reddit.com if asked
+   cd ~/workspace/reddit-sortit && npm run deploy   # = typecheck + lint + devvit upload
    ```
-3. **First upload** from `~/workspace/reddit-sortit/`:
-   ```bash
-   npm run deploy          # = typecheck + lint + devvit upload
-   ```
-   The first upload reportedly auto-creates the playtest subreddit
-   **r/sort-it_dev** with Dias as moderator — this is the key Day-1 spike:
-   it proves a brand-new account can playtest without the manual
-   subreddit-creation anti-spam limits.
-4. **Playtest**: `devvit playtest sort-it_dev`, open the created post,
+   The first successful upload registers the app slug `sort-it` and
+   reportedly auto-creates the playtest subreddit **r/sort-it_dev** with
+   Dias as moderator — verify both right after the upload.
+3. **Playtest**: `devvit playtest sort-it_dev`, open the created post,
    play one full game on desktop + phone, check the mobile webview layout.
 
-After the spike works, jon continues solo: content bank waves to ±48 sets,
-flair hooks (perfect score / 7-day streak), visual polish, README +
-Devpost submission draft, demo video (<1 min), final submit targeted
-**Mon 2026-12-07** (hard deadline Wed 2026-12-09 09:00 WIB).
+## Finishing the build — Nov 28 – Dec 3 (jon solo)
+
+- Content bank waves: expand `src/shared/sets.ts` from 12 → ±48 verified
+  sets (same standard: 6 items, distinct values, source + URL per set).
+- Flair hooks: perfect-score and 7-day-streak flair in the playtest sub.
+- Visual polish pass on splash + game views (mobile-first, fast splash).
+- README at app root + Devpost submission draft (story, built-with,
+  testing instructions).
+- Demo video (<1 min) recorded from the live playtest post.
+- Final submit targeted **Mon 2026-12-07** (hard deadline Wed
+  2026-12-09 09:00 WIB).
 
 ## Devvit facts verified during setup (with sources)
 
