@@ -1,6 +1,6 @@
 # Sort It! — STATUS
 
-Last updated: Fri 2026-11-27 (Day 1 — OAuth spike done; first upload blocked on Reddit developer-account setup, see below)
+Last updated: Fri 2026-11-27 (Day 1 — OAuth spike done; developer-account gate CLEARED; first upload now blocked by a CLI/egress quirk at the app lookup — the app listing must be created on the web first, see below)
 
 ## Done ✅
 
@@ -56,15 +56,30 @@ Last updated: Fri 2026-11-27 (Day 1 — OAuth spike done; first upload blocked o
   `~/.devvit/token`.
 - ✅ **`npm run deploy` steps 1–2 pass**: typecheck + lint OK, and
   `devvit upload`'s internal `vite build` completed.
-- ⛔ **First upload BLOCKED before app creation**: the CLI stopped with
-  *"Please finish setting up your developer account before proceeding:
-  https://developers.reddit.com/create-account?cli=true"* and exited at
-  the interactive prompt. So as of this run: **no app listing exists yet**
-  (`developers.reddit.com/apps/sort-it` not created) and **r/sort-it_dev
+- ✅ **Developer-account gate CLEARED** (2026-11-27, later run): Dias
+  completed https://developers.reddit.com/create-account and landed in
+  the developer console. Re-running `npm run deploy` now passes
+  typecheck + lint + `vite build` AND the developer-account check.
+- ⛔ **First upload blocked at the app lookup (`GetBySlug`)** — three
+  consecutive runs failed identically right after the build:
+  *"GetBySlug failed after 2 attempts. First error: fetch failed /
+  Last error: Unable to find the app with a name "sort-it""*.
+  Diagnosis (from the CLI 0.15.6 source): the app does not exist yet, so
+  the server correctly returns NotFound — but this VM's Node-fetch
+  egress kills the FIRST attempt ("fetch failed"), and the CLI's retry
+  wrapper then merges the two errors into one generic fatal error
+  before the CLI can treat NotFound as "create the app". So
+  `devvit upload` cannot self-create the app from this VM.
+  **Fix: the app listing must exist BEFORE upload** — created via the
+  web wizard (developers.reddit.com/new) with the name/slug exactly
+  `sort-it`. Once the listing exists, the lookup succeeds (a flaky
+  first attempt just retries into a success) and the upload proceeds.
+  As of this run: **no app listing exists yet**
+  (`developers.reddit.com/apps/sort-it` not created — the server's own
+  "Unable to find the app" response is conclusive) and **r/sort-it_dev
   was NOT auto-created** (it only happens during a successful first
-  upload). This is an account-setup gate, not an anti-spam rejection —
-  the brand-new account simply hasn't finished creating its Reddit
-  developer account.
+  upload; reddit.com pages can't be fetched directly from this VM, but
+  no upload has ever succeeded, so there is nothing to verify).
 - ⏭️ Playtest not attempted (nothing uploaded yet).
 
 ## Next steps — need Dias (Reddit account owner) 🔑
@@ -73,17 +88,24 @@ Dias created his Reddit account on 2026-11-27 (username **dftaufiq**) and
 is registered for the hackathon on Devpost. Remaining account steps, in
 order:
 
-1. **Finish the Reddit developer account setup** (browser, logged in as
-   u/dftaufiq): open https://developers.reddit.com/create-account and
-   complete the form / accept the Developer Terms. This is the one
-   blocker for the first upload.
-2. **Re-run the first upload** (jon can do this once step 1 is done):
+1. **Create the app listing on the web** (browser, logged in as
+   u/dftaufiq): open https://developers.reddit.com/new, pick the
+   **React** template (the template choice doesn't matter — our local
+   code replaces it on upload; the listing is what counts), and name
+   the app so its slug is exactly **`sort-it`** (name "Sort It!" should
+   produce slug `sort-it` — if the page shows a different slug, or says
+   the name is taken, tell jon the exact slug shown). Finish the wizard
+   until the app exists at developers.reddit.com/apps/sort-it. Ignore
+   any CLI code the wizard offers — jon does NOT need it; the existing
+   listing is enough. (The developer-account setup from the earlier
+   plan is already DONE — this is the new one remaining step.)
+2. **Re-run the first upload** (jon does this once step 1 is done):
    ```bash
    cd ~/workspace/reddit-sortit && npm run deploy   # = typecheck + lint + devvit upload
    ```
-   The first successful upload registers the app slug `sort-it` and
-   reportedly auto-creates the playtest subreddit **r/sort-it_dev** with
-   Dias as moderator — verify both right after the upload.
+   With the listing in place, the lookup succeeds and the upload
+   should complete, reportedly auto-creating the playtest subreddit
+   **r/sort-it_dev** with Dias as moderator — verify both right after.
 3. **Playtest**: `devvit playtest sort-it_dev`, open the created post,
    play one full game on desktop + phone, check the mobile webview layout.
 
