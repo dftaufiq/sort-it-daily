@@ -81,12 +81,12 @@ leaderboard data, so layout work doesn't need a Reddit account.
 
 ```bash
 devvit login     # browser OAuth with the owner's Reddit account
-devvit upload    # first upload auto-creates the playtest sub r/sort-it_dev
-devvit playtest sort-it_dev
+devvit upload    # first upload auto-creates the playtest sub r/sort-it-daily_dev
+devvit playtest sort_it_daily_dev
 ```
 
-The app slug is **`sort-it`** (from `name` in `devvit.json`) — it becomes
-the permanent listing ID `developers.reddit.com/apps/sort-it` at first
+The app slug is **`sort-it-daily`** (from `name` in `devvit.json`) — it becomes
+the permanent listing ID `developers.reddit.com/apps/sort-it-daily` at first
 upload. The app works **Private / unlisted**; no publishing review is needed
 for the hackathon.
 

@@ -1,6 +1,6 @@
 # Sort It! — STATUS
 
-Last updated: Fri 2026-11-27 (Day 1 — OAuth spike done; developer-account gate CLEARED; first upload now blocked by a CLI/egress quirk at the app lookup — the app listing must be created on the web first, see below)
+Last updated: Fri 2026-11-27 (Day 1 — SPIKE COMPLETE ✅: app listing created on the web as `sort-it-daily`, first upload succeeded, playtest subreddit **r/sort_it_daily_dev** auto-created, playtest session verified ready with no server errors)
 
 ## Done ✅
 
@@ -9,8 +9,11 @@ Last updated: Fri 2026-11-27 (Day 1 — OAuth spike done; developer-account gate
   ephemeral — reinstall after a VM replacement.)
 - **Project scaffolded** at `~/workspace/reddit-sortit/` from the official
   Devvit React template (`devvit-template-react`), adapted:
-  - App name/slug: **`sort-it`** (package.json + devvit.json). ⚠️ The slug is
-    permanent once uploaded — it becomes `developers.reddit.com/apps/sort-it`.
+  - App name/slug: **`sort-it-daily`** (package.json + devvit.json). The
+    plain slug `sort-it` was already taken on Reddit, so Dias registered
+    `sort-it-daily` via the web wizard and the local project was renamed
+    to match. ⚠️ The slug is permanent — the listing is
+    `developers.reddit.com/apps/sort-it-daily`.
   - `devvit.json`: permissions `redis: true`, `reddit: true`,
     `http.enable: false` (fully offline design); scheduler task `daily-post`
     → `POST /internal/scheduler/daily-post`, cron `0 12 * * *` (12:00 UTC);
@@ -74,40 +77,55 @@ Last updated: Fri 2026-11-27 (Day 1 — OAuth spike done; developer-account gate
   web wizard (developers.reddit.com/new) with the name/slug exactly
   `sort-it`. Once the listing exists, the lookup succeeds (a flaky
   first attempt just retries into a success) and the upload proceeds.
-  As of this run: **no app listing exists yet**
-  (`developers.reddit.com/apps/sort-it` not created — the server's own
-  "Unable to find the app" response is conclusive) and **r/sort-it_dev
-  was NOT auto-created** (it only happens during a successful first
-  upload; reddit.com pages can't be fetched directly from this VM, but
-  no upload has ever succeeded, so there is nothing to verify).
-- ⏭️ Playtest not attempted (nothing uploaded yet).
+- ✅ **Listing created + slug renamed (2026-11-27)**: Dias ran the web
+  wizard; `sort-it` was taken, so the listing was registered as
+  **`sort-it-daily`** and the local project renamed to match
+  (devvit.json, package.json, package-lock.json, README).
+- ✅ **First upload SUCCEEDED (2026-11-27)**: the GetBySlug lookup now
+  finds the listing. New wrinkle: the same flaky egress kept resetting
+  WebView asset uploads mid-run (`Failed to upload WebView asset
+  snoo.png: read ECONNRESET`, once `splash.html: other side closed`) —
+  each abort restarts the asset set, so it took 4 loop attempts; the
+  4th completed cleanly: **version 0.0.1, all 10 WebView assets
+  uploaded**, and the CLI installed the app to the playtest subreddit.
+  (Diagnosis note: removing the unreferenced template asset
+  `public/snoo.png` did NOT help — the failure just moved to the next
+  asset — so it was restored; the resets are connection-level, not
+  file-specific. Plain retries are the workaround.)
+- ✅ **Playtest subreddit auto-created: r/sort_it_daily_dev**
+  (https://www.reddit.com/r/sort_it_daily_dev — Reddit normalizes the
+  name to underscores), Dias as moderator, app installed during upload.
+- ✅ **Playtest verified (2026-11-27)**: first `devvit playtest
+  sort_it_daily_dev` run died on a transient
+  `GetSubredditInfoByName HTTP error 403: Blocked`; the retry reported
+  **"Playtest ready" — version v0.0.1.2, URL
+  https://www.reddit.com/r/sort_it_daily_dev/?playtest=sort-it-daily** —
+  and the streamed server log showed **no errors**. Session stopped
+  cleanly afterwards (no watch processes left running).
+- ⚠️ Direct web verification of the app page from this VM is not
+  possible (developers.reddit.com and reddit.com fetches are
+  policy-blocked here); the CLI's own success output above is the
+  verification on record.
 
-## Next steps — need Dias (Reddit account owner) 🔑
+## Next steps 🔑
 
-Dias created his Reddit account on 2026-11-27 (username **dftaufiq**) and
-is registered for the hackathon on Devpost. Remaining account steps, in
-order:
+Account-side setup is **DONE** — Reddit account (u/dftaufiq), developer
+account, app listing (`sort-it-daily`), first upload, and playtest
+subreddit (r/sort_it_daily_dev) are all in place. One human step
+remains for Dias:
 
-1. **Create the app listing on the web** (browser, logged in as
-   u/dftaufiq): open https://developers.reddit.com/new, pick the
-   **React** template (the template choice doesn't matter — our local
-   code replaces it on upload; the listing is what counts), and name
-   the app so its slug is exactly **`sort-it`** (name "Sort It!" should
-   produce slug `sort-it` — if the page shows a different slug, or says
-   the name is taken, tell jon the exact slug shown). Finish the wizard
-   until the app exists at developers.reddit.com/apps/sort-it. Ignore
-   any CLI code the wizard offers — jon does NOT need it; the existing
-   listing is enough. (The developer-account setup from the earlier
-   plan is already DONE — this is the new one remaining step.)
-2. **Re-run the first upload** (jon does this once step 1 is done):
-   ```bash
-   cd ~/workspace/reddit-sortit && npm run deploy   # = typecheck + lint + devvit upload
-   ```
-   With the listing in place, the lookup succeeds and the upload
-   should complete, reportedly auto-creating the playtest subreddit
-   **r/sort-it_dev** with Dias as moderator — verify both right after.
-3. **Playtest**: `devvit playtest sort-it_dev`, open the created post,
-   play one full game on desktop + phone, check the mobile webview layout.
+1. **Play one full game in the playtest sub** (phone): open
+   https://www.reddit.com/r/sort_it_daily_dev, open the game post, play
+   a full round, and check the mobile webview layout (tap-to-place,
+   result card, leaderboard). jon cannot verify this from the VM —
+   reddit.com is unreachable from here — so Dias's playthrough is the
+   mobile check. Report any layout glitches back to jon.
+
+For jon during the build (Nov 28 – Dec 3): re-run
+`devvit playtest sort_it_daily_dev` for live-iteration sessions
+(expect occasional egress resets / transient 403s — retry), and
+`npm run deploy` for version uploads (expect to retry the asset-upload
+stage a few times; it eventually goes through).
 
 ## Finishing the build — Nov 28 – Dec 3 (jon solo)
 
