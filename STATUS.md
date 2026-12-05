@@ -36,12 +36,26 @@ Last updated: Fri 2026-11-27 (Day 1 — SPIKE COMPLETE ✅: app listing created 
     tap-to-place ordering, submit, result card with copy-to-comments,
     correct-order reveal with values, leaderboard. Falls back to a clearly
     labelled **local preview mode** when opened outside Devvit.
-- **Question bank: 12 verified sets** in `src/shared/sets.ts` (6 items each,
-  distinct values, source + URL recorded per set): tallest buildings,
+- **Question bank: 48 verified sets** in `src/shared/sets.ts` (6 items each,
+  distinct values, source + URL recorded per set). Original 12 (2026-11-27):
+  tallest buildings,
   fastest land animals, highest mountains, planets by diameter, longest
   rivers, largest countries, most populous countries (2026),
   highest-grossing films, largest lakes, coffee consumption per capita,
-  tallest waterfalls, fastest birds. Facts verified via web search on
+  tallest waterfalls, fastest birds. **36 more added 2026-12-05**: largest
+  deserts, largest islands, deepest lakes, tallest statues, largest power
+  stations, longest railway tunnels, busiest container ports, busiest
+  airports, longest flights, most populous US states, largest US states,
+  longest coastlines, largest economies (GDP), military spending, most
+  visited countries, most native speakers, largest religions, biggest
+  moons, Seven Summits, World Cup top scorers, NBA all-time scorers, golf
+  majors, Grand Slam tennis titles, F1 wins, Stanley Cup wins, Olympic
+  medals, best-selling albums, best-selling video games, longest-reigning
+  monarchs, oldest verified people, tallest people, highest capital
+  cities, elements in Earth's crust, highest melting point metals,
+  fastest roller coasters, widest aircraft wingspans. New facts verified
+  2026-12-05 against Wikipedia list pages (plus one element reference
+  table); ties and near-ties deliberately excluded per set. Facts verified via web search on
   2026-11-27 against Wikipedia lists, NASA, Box Office Mojo, Worldometer,
   WorldAtlas and World Population Review/StoneX figures. (The "oceans"
   idea was dropped — only 5 oceans exist, so no unambiguous 6-item set.)
@@ -129,8 +143,9 @@ stage a few times; it eventually goes through).
 
 ## Finishing the build — Nov 28 – Dec 3 (jon solo)
 
-- Content bank waves: expand `src/shared/sets.ts` from 12 → ±48 verified
-  sets (same standard: 6 items, distinct values, source + URL per set).
+- Content bank waves: ✅ DONE 2026-12-05 — `src/shared/sets.ts` expanded
+  from 12 → 48 verified sets (same standard: 6 items, distinct values,
+  source + URL per set).
 - Flair hooks: perfect-score and 7-day-streak flair in the playtest sub.
 - Visual polish pass on splash + game views (mobile-first, fast splash).
 - README at app root + Devpost submission draft (story, built-with,
