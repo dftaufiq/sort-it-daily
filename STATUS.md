@@ -121,6 +121,44 @@ Last updated: Fri 2026-11-27 (Day 1 — SPIKE COMPLETE ✅: app listing created 
   policy-blocked here); the CLI's own success output above is the
   verification on record.
 
+## Polish pass — Sat 2026-12-05 (evening, jon solo)
+
+- **UI polish — in-game title clipping fixed (game.tsx + game.html):**
+  cause was the expanded game view starting only 20px (`py-5`) below the
+  top edge while Reddit's mobile webview renders it flush under the top
+  bar, and the viewport meta lacked `viewport-fit=cover` (so
+  `env(safe-area-inset-top)` evaluated to 0). Fix: viewport meta now has
+  `viewport-fit=cover`; the game root container uses
+  `pt-[max(2.25rem,env(safe-area-inset-top))]` — at least 36px top
+  clearance, growing to the phone's notch/status-bar inset. Verified:
+  `npm run build` ✔, `npm run test:types` ✔, `npm run lint` ✔
+  (2026-12-05). Splash view is vertically centered, unaffected.
+- **README.md updated:** question bank now correctly states 48 verified
+  sets (was: "12, target ±48"); playtest instructions corrected to the
+  existing subreddit r/sort_it_daily_dev (was: "first upload auto-creates
+  the playtest sub").
+- **Devpost draft written:** `DEVPOST-DRAFT.md` — title, tagline,
+  description (inspiration / what it does / how built / what's next),
+  built-with list, and a checklist of fields still needing Dias (demo
+  video link, GitHub repo URL confirmation, thumbnail, team, final
+  submit). ⚠️ No public GitHub repo for this project is confirmed yet:
+  the local repo has **no remote configured** (`git remote -v` empty) and
+  a live `gh repo view dftaufiq/sort-it-daily` check failed on egress
+  (REFUSED_STREAM) — the draft carries a TODO to create/push the repo
+  and paste the real URL before submitting.
+- **Playtest deploy — BLOCKED on re-login (2026-12-05, 2 attempts):**
+  typecheck + lint + `vite build` all pass, but `devvit upload` fails
+  after the build: the first API call hits `fetch failed` (known egress
+  flake), then the CLI reports **"Authentication required"** and waits at
+  an interactive OAuth prompt ("Press enter to open Reddit…"). The saved
+  `~/.devvit/token` (27 Nov) is no longer accepted — `devvit whoami`
+  also says "Not currently logged in". The CLI was reinstalled globally
+  (`@devvit/cli 0.15.6`) after a VM replacement wiped it. **Needs Dias:**
+  run `devvit login` once (browser OAuth, same manual loopback handoff
+  as 27 Nov), then `npm run deploy` from this folder. Nothing else is
+  missing — the polished build is ready to upload the moment auth is
+  restored.
+
 ## Next steps 🔑
 
 Account-side setup is **DONE** — Reddit account (u/dftaufiq), developer
@@ -148,9 +186,16 @@ stage a few times; it eventually goes through).
   source + URL per set).
 - Flair hooks: perfect-score and 7-day-streak flair in the playtest sub.
 - Visual polish pass on splash + game views (mobile-first, fast splash).
+  ✅ DONE 2026-12-05 — in-game title clipping fixed (safe-area top
+  padding + `viewport-fit=cover`); build/typecheck/lint all pass.
 - README at app root + Devpost submission draft (story, built-with,
-  testing instructions).
-- Demo video (<1 min) recorded from the live playtest post.
+  testing instructions). ✅ DONE 2026-12-05 — README refreshed (48 sets,
+  correct playtest sub); `DEVPOST-DRAFT.md` written. Still open: confirm
+  the public GitHub repo URL (no remote configured yet) and the demo
+  video link (Dias uploads).
+- Demo video (<1 min) recorded from the live playtest post. ⏳ BLOCKED on
+  the playtest deploy above — needs Dias to re-run `devvit login` first,
+  then `npm run deploy`.
 - Final submit targeted **Mon 2026-12-07** (hard deadline Wed
   2026-12-09 09:00 WIB).
 

@@ -35,11 +35,15 @@ subreddit.
 
 ## Question bank
 
-12 verified sets ship in `src/shared/sets.ts` (target: ±48). Every item's
-rank value was checked against the cited source (Wikipedia lists, NASA,
-Box Office Mojo, Worldometer, WorldAtlas…) on 2026-11-27, and each set
-records its source + URL. Sets contain only items with **distinct** values,
-so the correct order is never ambiguous.
+**48 verified sets** ship in `src/shared/sets.ts` (6 items each, distinct
+values, source + URL recorded per set). The original 12 were verified
+2026-11-27 (Wikipedia lists, NASA, Box Office Mojo, Worldometer,
+WorldAtlas); 36 more were added and verified 2026-12-05 against
+Wikipedia list pages (plus one element reference table), with ties and
+near-ties deliberately excluded per set. Topics span geography, sport,
+science, history, culture and more — tallest buildings to widest aircraft
+wingspans. Sets contain only items with **distinct** values, so the
+correct order is never ambiguous.
 
 ## Tech
 
@@ -81,9 +85,15 @@ leaderboard data, so layout work doesn't need a Reddit account.
 
 ```bash
 devvit login     # browser OAuth with the owner's Reddit account
-devvit upload    # first upload auto-creates the playtest sub r/sort-it-daily_dev
-devvit playtest sort_it_daily_dev
+devvit upload    # uploads a new version; the app is already installed
+                 # in the playtest subreddit r/sort_it_daily_dev
+devvit playtest sort_it_daily_dev   # live-iteration session
 ```
+
+Playtest subreddit: **r/sort_it_daily_dev**
+(https://www.reddit.com/r/sort_it_daily_dev) — Dias is moderator, the app
+is installed there, and the daily puzzle post is created by the scheduler
+at 12:00 UTC (or from the moderator menu "Create a new post").
 
 The app slug is **`sort-it-daily`** (from `name` in `devvit.json`) — it becomes
 the permanent listing ID `developers.reddit.com/apps/sort-it-daily` at first

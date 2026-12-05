@@ -99,7 +99,11 @@ export const App = () => {
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-gray-900 text-gray-900 dark:text-white px-4 py-5">
+    // Top padding is at least 36px and grows to the phone's safe-area inset
+    // (notch/status bar) when the webview reports one. Reddit's mobile
+    // expanded webview renders this view flush under its top bar, so a flat
+    // py-5 (20px) clipped the "Sort It!" title slightly on phones.
+    <div className="min-h-screen bg-white dark:bg-gray-900 text-gray-900 dark:text-white px-4 pb-5 pt-[max(2.25rem,env(safe-area-inset-top))]">
       <div className="mx-auto flex w-full max-w-[430px] flex-col gap-4">
         <header className="flex flex-col items-center gap-1 text-center">
           <h1 className="text-2xl font-extrabold">Sort It! 🧩</h1>
