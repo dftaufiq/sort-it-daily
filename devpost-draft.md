@@ -16,6 +16,12 @@ Sort It!
 One ordering puzzle a day — six things, one correct order, 60 seconds.
 ```
 
+## Description (one paragraph, paste-ready)
+
+```
+Sort It! is a daily ordering puzzle for Reddit: every day, everyone gets the same six factual items — tallest buildings, fastest animals, longest rivers, 48 topics in all — and 60 seconds to put them in the correct order. You score up to 20 points (15 for every correctly ordered pair, plus a 5-point perfect bonus), get a Wordle-style result card to share in the comments, and climb a daily leaderboard with your streak on the line. One play a day, no grind, and you always learn the real values behind the answer.
+```
+
 ## Description
 
 ### Inspiration
@@ -56,6 +62,19 @@ no LLM calls. Scoring is authoritative on the server, and the daily set is
 picked deterministically, so every player in every subreddit sees the same
 puzzle on the same day.
 
+### What makes it a good Daily Game
+
+- **One shared puzzle a day** — the same set for everyone, so players can
+  compare scores and argue in the comments instead of playing alone.
+- **60 seconds, once a day** — one scored play per day makes it a ritual,
+  not a grind; you can't binge it, so you come back tomorrow.
+- **Skill you can feel growing** — ordering by real values (heights,
+  speeds, populations) rewards everyday knowledge, and the reveal teaches
+  the actual numbers.
+- **Built to share** — the Wordle-style result card is made to be pasted
+  into comments, and the daily leaderboard turns a solo puzzle into a
+  subreddit competition.
+
 ### What's next
 
 - More question sets (the bank is built to grow past 48).
@@ -71,6 +90,7 @@ Devvit, React, TypeScript, Tailwind CSS, Vite, Hono, Redis
 ## Try it out
 
 - Playtest subreddit: https://www.reddit.com/r/sort_it_daily_dev
+- Demo video (<1 min): **(PLACEHOLDER — Dias uploads to YouTube, then paste the link here)**
 - Public repo: **(TODO — confirm before submitting)**. The local repo has
   no GitHub remote configured yet; create the public repo (e.g.
   `dftaufiq/sort-it-daily`) and push, then paste the real URL here.

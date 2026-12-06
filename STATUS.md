@@ -1,6 +1,6 @@
 # Sort It! — STATUS
 
-Last updated: Fri 2026-11-27 (Day 1 — SPIKE COMPLETE ✅: app listing created on the web as `sort-it-daily`, first upload succeeded, playtest subreddit **r/sort_it_daily_dev** auto-created, playtest session verified ready with no server errors)
+Last updated: Sun 2026-12-06 (Finishing pass — submit-eve verification ✅: clipping fix verified in code, Devpost draft completed + renamed to devpost-draft.md, typecheck/lint/build all pass; deploy still blocked on expired Devvit login — needs Dias)
 
 ## Done ✅
 
@@ -137,15 +137,16 @@ Last updated: Fri 2026-11-27 (Day 1 — SPIKE COMPLETE ✅: app listing created 
   sets (was: "12, target ±48"); playtest instructions corrected to the
   existing subreddit r/sort_it_daily_dev (was: "first upload auto-creates
   the playtest sub").
-- **Devpost draft written:** `DEVPOST-DRAFT.md` — title, tagline,
-  description (inspiration / what it does / how built / what's next),
-  built-with list, and a checklist of fields still needing Dias (demo
-  video link, GitHub repo URL confirmation, thumbnail, team, final
-  submit). ⚠️ No public GitHub repo for this project is confirmed yet:
-  the local repo has **no remote configured** (`git remote -v` empty) and
-  a live `gh repo view dftaufiq/sort-it-daily` check failed on egress
-  (REFUSED_STREAM) — the draft carries a TODO to create/push the repo
-  and paste the real URL before submitting.
+- **Devpost draft written:** `devpost-draft.md` (renamed from
+  `DEVPOST-DRAFT.md` 2026-12-06) — title, tagline, one-paragraph
+  description, what-it-does / how built / why it's a great Daily Game,
+  built-with list, demo-video placeholder, and a checklist of fields
+  still needing Dias (demo video link, GitHub repo URL confirmation,
+  thumbnail, team, final submit). ⚠️ No public GitHub repo for this
+  project is confirmed yet: the local repo has **no remote configured**
+  (`git remote -v` empty) and a live `gh repo view dftaufiq/sort-it-daily`
+  check failed on egress (REFUSED_STREAM) — the draft carries a TODO to
+  create/push the repo and paste the real URL before submitting.
 - **Playtest deploy — BLOCKED on re-login (2026-12-05, 2 attempts):**
   typecheck + lint + `vite build` all pass, but `devvit upload` fails
   after the build: the first API call hits `fetch failed` (known egress
@@ -158,6 +159,31 @@ Last updated: Fri 2026-11-27 (Day 1 — SPIKE COMPLETE ✅: app listing created 
   as 27 Nov), then `npm run deploy` from this folder. Nothing else is
   missing — the polished build is ready to upload the moment auth is
   restored.
+
+## Finishing pass — Sun 2026-12-06 (submit-eve verification, jon solo)
+
+Task brief was to finish the project for the 7 Dec submit. Verification
+found steps 1–3 were already complete from the 2026-12-05 polish pass
+(commit 3fc843d); this pass confirmed them in the code and closed the
+remaining gaps:
+
+- **UI polish — VERIFIED in code, no change needed:** the in-game title
+  clipping fix is present — `viewport-fit=cover` in
+  `src/client/game.html:7` and the game root's
+  `pt-[max(2.25rem,env(safe-area-inset-top))]` in
+  `src/client/game.tsx:106`. No game-logic or scoring change. (Live
+  phone check still belongs to Dias — reddit.com is unreachable from
+  this VM.)
+- **README — VERIFIED complete:** covers what the game is, how to play,
+  scoring (pairs 0–15 + perfect bonus 5 = max 20), the daily-puzzle
+  concept, the 48-set bank, and run/deploy instructions. No edit needed.
+- **Devpost draft — COMPLETED:** renamed `DEVPOST-DRAFT.md` →
+  `devpost-draft.md`; added the missing pieces — a paste-ready
+  one-paragraph description, a "What makes it a good Daily Game" section,
+  and an explicit demo-video placeholder line. No Devpost site touched.
+- **Checks re-run 2026-12-06:** `npm run test:types` ✔, `npm run lint`
+  ✔, `npm run build` ✔ ("Build complete"). No deploy (per task rules);
+  game logic, scoring and the 48 question sets untouched.
 
 ## Next steps 🔑
 
@@ -190,7 +216,7 @@ stage a few times; it eventually goes through).
   padding + `viewport-fit=cover`); build/typecheck/lint all pass.
 - README at app root + Devpost submission draft (story, built-with,
   testing instructions). ✅ DONE 2026-12-05 — README refreshed (48 sets,
-  correct playtest sub); `DEVPOST-DRAFT.md` written. Still open: confirm
+  correct playtest sub); `devpost-draft.md` written. Still open: confirm
   the public GitHub repo URL (no remote configured yet) and the demo
   video link (Dias uploads).
 - Demo video (<1 min) recorded from the live playtest post. ⏳ BLOCKED on
